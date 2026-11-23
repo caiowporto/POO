@@ -26,19 +26,14 @@ public class App {
 //        System.out.println("Fim do programa");
 
 
-        lerArquivo("file.txt");
+//        lerArquivo("file.txt");
 
-    }
+        Conta conta = new Conta(100);
 
-    public static void lerArquivo(String file) {
-        try (Scanner leitor = new Scanner(new File(file))) {
-            while (leitor.hasNext()) {
-                System.out.println(leitor.nextLine());
-            }
-        } catch (IOException e) {
-            System.err.println("Erro ao ler o arquivo");
+        try {
+            conta.saque(200);
+        } catch (SaldoInsuficienteException e) {
+            System.out.println("Erro: " + e.getMessage());
         }
     }
-
-
 }
