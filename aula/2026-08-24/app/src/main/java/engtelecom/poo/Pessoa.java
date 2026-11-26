@@ -1,6 +1,8 @@
 package engtelecom.poo;
 
-public class Pessoa {
+import java.io.Serializable;
+
+public class Pessoa implements Serializable {
     // requisitos: cadastrar pessoas em sistema: nome, email e um id unico.
 
     // atributos

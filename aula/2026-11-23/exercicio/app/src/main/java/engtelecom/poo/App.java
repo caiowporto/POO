@@ -3,14 +3,35 @@
  */
 package engtelecom.poo;
 
+import java.io.IOException;
+import java.nio.file.DirectoryStream;
+import java.nio.file.Files;
+import java.nio.file.Path;
+
 public class App {
     public static void main(String[] args) {
-        Usuario u = new Usuario("Caio");
-        Livro l = new Livro(1, "3 Porquinhos");
+//        Usuario u = new Usuario("Caio");
+//        Livro l = new Livro(1, "3 Porquinhos", false);
+//
+//        Biblioteca b = new Biblioteca();
+//
+//        b.usuarios.add(u);
 
-        Biblioteca b = new Biblioteca();
+        String currentDir = System.getProperty("user.dir");
+        System.out.println("Current Directory: " + currentDir);
 
-        b.usuarios.add(u);
+        String userHome = System.getProperty("user.home");
+        System.out.println("User Home: " + userHome);
+
+        Path dir = Path.of(currentDir);
+
+        try(DirectoryStream<Path> stream = Files.newDirectoryStream(dir)){
+            for (Path path : stream){
+                System.out.println(path.getFileName());
+            }
+        } catch (IOException e){
+            System.err.println("Erro: " + e);
+        }
 
 
     }

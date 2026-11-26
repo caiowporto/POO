@@ -11,7 +11,9 @@ public class App {
         IO.println("1 - Cadastrar");
         IO.println("2 - Dados de uma pessoa");
         IO.println("3 - Listar todas as pessoas");
-        IO.println("4 - Sair");
+        IO.println("4 - Salvar");
+        IO.println("5 - Carregar Contatos");
+        IO.println("6 - Sair");
         return Integer.parseInt(IO.readln("Entre com a opção desejada: "));
     }
 
@@ -81,13 +83,19 @@ public class App {
                         app.listar();
                     }
                     case 4 -> {
+
+                    }
+                    case 5 -> {
+
+                    }
+                    case 6 -> {
                         IO.println("Saindo...");
                     }
                     default -> {
                         IO.println("Opcao invalida!");
                     }
                 }
-            } while (opcao != 4);
+            } while (opcao != 6);
 
 
 

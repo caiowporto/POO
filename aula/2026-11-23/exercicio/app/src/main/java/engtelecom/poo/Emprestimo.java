@@ -9,4 +9,6 @@ public class Emprestimo {
         this.usuario = usuario;
         this.livro = livro;
     }
+
+
 }
